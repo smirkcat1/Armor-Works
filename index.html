@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
-	<head><script>(()=>{const f=window.fetch;window.fetch=(u,o)=>String(u&&u.url||u).split('?')[0].endsWith('index.wasm')?f('index.wasm.bin',o).then(r=>r.ok?new Response(r.body.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'application/wasm'}}):r):f(u,o)})()</script><link rel=icon type="image/png" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADn0lEQVR42u3du40VQRBA0YoDC4vPLh+RADYGGWDgEwASEeBgkwAiCbIgC8KgpHXXmu6urpl3pOvv6u1RV7+ZnZ749/uN9GjhIxAcgkNwCA7BITgEh+AQHIJDgkNwCA7BITgEh+AQHIJDcEhwCA7BITgEh+AQHIJDcAgOCQ7BITgEh+AQHIJDcAgOwSE4JDgEh+AQHIJDcAiOw/39+frXt/sOwdHud/rx5e7J02cdyt8Ejl59eP+iCY53b5/D0WumNJFh8QgzxeJxGhx9ZorFI8wUi8c5cHSbKTe+eISZYvE4AY6eM+WWF48wUyweJ8DRdqacupGbAGGmwNEdR/OZAoeZAkc/HGYKHGYKHGYKHGYKHGYKHGYKHN1wnHqmXP5uS5gp7rY0xXH2mXLtxSPMFItHRxzX+J5y4cUjzBSLRzscV7r2ddXFI8wUi0c7HBe79nXJxSPMFIvHfBx5XdbF6S19/vgSDi25YwLH9cvRDIe27XLgsPmAw+YDDpsPOFSx+YDD5gMOmw84bD7gUMXmAw6bDzhsPuDQxM0HHDYfcNh8wKGJmw84bD7gsPnwjjd5AaDgEByCQ3AIDsEhOCQ41A7Hn++v8gSLvFWYuap9+EZrlh9jfphXwJE3fr5+ussr/P6002+a5Ae7+lnqWMrCX3F1S4mE874cOlWEIxXbVezakTR6buVRGbYXezcic30EGXwsx+G1KU3KP0QvHL6YdPsK0wVHXpPx9+jWlAtlsWWgDD5VMfKpnfHnHvgCOGW4jOI49j/ocKzGsfm5lZF9KBwFOMYXj9iy24CjAMf4ziO2XCaHowbH4GX12HJtA44aHIOTJbZ8WHDU4Bj8ubHlnSlwlOEYuZq+50FqOMpw7HldORxwwAEHHHBMxDFyvw2OMhwj18F8lfVVdg2Ow//6BUcNjp3HPh3+peE4xecc9ffr4SjDMXjXfvSW/bHJAkcBjvFzjGPLf4/CUYBj/D9JY8tb6eEowDH+jEJsefgxV7yHZ8aPNf6s+rl+7oHZPeUByfDQikdX1uLwuNslH3qb9sSbo9C9qYmPG3qB6OQjGPKXM192TZPpr5aNFWf62J/W70BXnO+z6tin/CplCalZMBYd67P2wLi0jMhqFkvPjIuacybzUq5ZM2uC5IdZc9pk9SG1KT33TTrQ6oMlnWAsOASH4BAcgkNwCA7BITgkOASH4BAcgkNwCA7BITgEhwSH4BAcgkNwCA7BITgEh26g/wgS+yqA5GFSAAAAAElFTkSuQmCC">
+	<head><script>(()=>{const V='904252e6ddb5',f=window.fetch,ask=o=>Object.assign({},o,{cache:'no-cache'});window.fetch=(u,o)=>{const p=String(u&&u.url||u).split('?')[0];return p.endsWith('index.wasm')?f('index.wasm.bin',ask(o)).then(r=>r.ok?new Response(r.body.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'application/wasm'}}):r):p.endsWith('index.pck')?f(p,ask(o)):f(u,o)};
+if(/^http/.test(location.protocol))f(location.pathname,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/const V='([0-9a-f]+)'/.exec(t);if(m&&m[1]!==V&&sessionStorage.awv!==m[1]){sessionStorage.awv=m[1];location.reload()}}).catch(()=>{})})()</script><link rel=icon type="image/png" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADn0lEQVR42u3du40VQRBA0YoDC4vPLh+RADYGGWDgEwASEeBgkwAiCbIgC8KgpHXXmu6urpl3pOvv6u1RV7+ZnZ749/uN9GjhIxAcgkNwCA7BITgEh+AQHIJDgkNwCA7BITgEh+AQHIJDcEhwCA7BITgEh+AQHIJDcAgOCQ7BITgEh+AQHIJDcAgOwSE4JDgEh+AQHIJDcAiOw/39+frXt/sOwdHud/rx5e7J02cdyt8Ejl59eP+iCY53b5/D0WumNJFh8QgzxeJxGhx9ZorFI8wUi8c5cHSbKTe+eISZYvE4AY6eM+WWF48wUyweJ8DRdqacupGbAGGmwNEdR/OZAoeZAkc/HGYKHGYKHGYKHGYKHGYKHGYKHN1wnHqmXP5uS5gp7rY0xXH2mXLtxSPMFItHRxzX+J5y4cUjzBSLRzscV7r2ddXFI8wUi0c7HBe79nXJxSPMFIvHfBx5XdbF6S19/vgSDi25YwLH9cvRDIe27XLgsPmAw+YDDpsPOFSx+YDD5gMOmw84bD7gUMXmAw6bDzhsPuDQxM0HHDYfcNh8wKGJmw84bD7gsPnwjjd5AaDgEByCQ3AIDsEhOCQ41A7Hn++v8gSLvFWYuap9+EZrlh9jfphXwJE3fr5+ussr/P6002+a5Ae7+lnqWMrCX3F1S4mE874cOlWEIxXbVezakTR6buVRGbYXezcic30EGXwsx+G1KU3KP0QvHL6YdPsK0wVHXpPx9+jWlAtlsWWgDD5VMfKpnfHnHvgCOGW4jOI49j/ocKzGsfm5lZF9KBwFOMYXj9iy24CjAMf4ziO2XCaHowbH4GX12HJtA44aHIOTJbZ8WHDU4Bj8ubHlnSlwlOEYuZq+50FqOMpw7HldORxwwAEHHHBMxDFyvw2OMhwj18F8lfVVdg2Ow//6BUcNjp3HPh3+peE4xecc9ffr4SjDMXjXfvSW/bHJAkcBjvFzjGPLf4/CUYBj/D9JY8tb6eEowDH+jEJsefgxV7yHZ8aPNf6s+rl+7oHZPeUByfDQikdX1uLwuNslH3qb9sSbo9C9qYmPG3qB6OQjGPKXM192TZPpr5aNFWf62J/W70BXnO+z6tin/CplCalZMBYd67P2wLi0jMhqFkvPjIuacybzUq5ZM2uC5IdZc9pk9SG1KT33TTrQ6oMlnWAsOASH4BAcgkNwCA7BITgkOASH4BAcgkNwCA7BITgEhwSH4BAcgkNwCA7BITgEh26g/wgS+yqA5GFSAAAAAElFTkSuQmCC">
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>Armor Works (Godot)</title>
+		<title>Armor Works 2.7</title>
 		<style>
 html, body, #canvas {
 	margin: 0;
@@ -107,9 +108,9 @@ body {
 			<div id="status-notice"></div>
 		</div>
 
-		<script src="index.js"></script>
+		<script src="index.js?v=c430d0e8fbfd"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3287424,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3288096,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
