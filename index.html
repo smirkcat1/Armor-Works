@@ -1,7 +1,110 @@
 <!DOCTYPE html>
 <html lang="en">
-	<head><script>(()=>{const V='c01d5858bbdf',f=window.fetch,ask=o=>Object.assign({},o,{cache:'no-cache'});window.fetch=(u,o)=>{const p=String(u&&u.url||u).split('?')[0];return p.endsWith('index.wasm')?f('index.wasm.bin',ask(o)).then(r=>r.ok?new Response(r.body.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'application/wasm'}}):r):p.endsWith('index.pck')?f(p,ask(o)):f(u,o)};
-if(/^http/.test(location.protocol))f(location.pathname,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/const V='([0-9a-f]+)'/.exec(t);if(m&&m[1]!==V&&sessionStorage.awv!==m[1]){sessionStorage.awv=m[1];location.reload()}}).catch(()=>{})})()</script><link rel=icon type="image/png" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADn0lEQVR42u3du40VQRBA0YoDC4vPLh+RADYGGWDgEwASEeBgkwAiCbIgC8KgpHXXmu6urpl3pOvv6u1RV7+ZnZ749/uN9GjhIxAcgkNwCA7BITgEh+AQHIJDgkNwCA7BITgEh+AQHIJDcEhwCA7BITgEh+AQHIJDcAgOCQ7BITgEh+AQHIJDcAgOwSE4JDgEh+AQHIJDcAiOw/39+frXt/sOwdHud/rx5e7J02cdyt8Ejl59eP+iCY53b5/D0WumNJFh8QgzxeJxGhx9ZorFI8wUi8c5cHSbKTe+eISZYvE4AY6eM+WWF48wUyweJ8DRdqacupGbAGGmwNEdR/OZAoeZAkc/HGYKHGYKHGYKHGYKHGYKHGYKHN1wnHqmXP5uS5gp7rY0xXH2mXLtxSPMFItHRxzX+J5y4cUjzBSLRzscV7r2ddXFI8wUi0c7HBe79nXJxSPMFIvHfBx5XdbF6S19/vgSDi25YwLH9cvRDIe27XLgsPmAw+YDDpsPOFSx+YDD5gMOmw84bD7gUMXmAw6bDzhsPuDQxM0HHDYfcNh8wKGJmw84bD7gsPnwjjd5AaDgEByCQ3AIDsEhOCQ41A7Hn++v8gSLvFWYuap9+EZrlh9jfphXwJE3fr5+ussr/P6002+a5Ae7+lnqWMrCX3F1S4mE874cOlWEIxXbVezakTR6buVRGbYXezcic30EGXwsx+G1KU3KP0QvHL6YdPsK0wVHXpPx9+jWlAtlsWWgDD5VMfKpnfHnHvgCOGW4jOI49j/ocKzGsfm5lZF9KBwFOMYXj9iy24CjAMf4ziO2XCaHowbH4GX12HJtA44aHIOTJbZ8WHDU4Bj8ubHlnSlwlOEYuZq+50FqOMpw7HldORxwwAEHHHBMxDFyvw2OMhwj18F8lfVVdg2Ow//6BUcNjp3HPh3+peE4xecc9ffr4SjDMXjXfvSW/bHJAkcBjvFzjGPLf4/CUYBj/D9JY8tb6eEowDH+jEJsefgxV7yHZ8aPNf6s+rl+7oHZPeUByfDQikdX1uLwuNslH3qb9sSbo9C9qYmPG3qB6OQjGPKXM192TZPpr5aNFWf62J/W70BXnO+z6tin/CplCalZMBYd67P2wLi0jMhqFkvPjIuacybzUq5ZM2uC5IdZc9pk9SG1KT33TTrQ6oMlnWAsOASH4BAcgkNwCA7BITgkOASH4BAcgkNwCA7BITgEhwSH4BAcgkNwCA7BITgEh26g/wgS+yqA5GFSAAAAAElFTkSuQmCC">
+	<head><script>window.AWWARM=(async()=>{
+	await null;
+	const W=window.AWWARM;W.used=W.missed=0;
+	const ATTR={alpha:false,depth:true,stencil:false,antialias:false,premultipliedAlpha:true,preserveDrawingBuffer:true,powerPreference:'default',failIfMajorPerformanceCaveat:false,desynchronized:false};
+	const wait=t=>new Promise(r=>setTimeout(r,t));
+	const box=document.createElement('div'),bar=document.createElement('progress');
+	try{
+		const got=fetch('index.shaders.bin?v=cafdf2c27fcd');
+		while(!document.getElementById('status-notice'))await wait(10);
+		const r=await got;if(!r.ok)return;
+		const D=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).json();
+		const gl=document.getElementById('canvas').getContext('webgl2',ATTR);if(!gl)return;
+		const ext=gl.getExtension('KHR_parallel_shader_compile');
+		const src=D.src.map(q=>q.map(i=>D.lines[i]).join('\n'));
+		const ready=new Map(),raw={};
+		for(const k of ['createShader','shaderSource','compileShader','createProgram','attachShader','bindAttribLocation','transformFeedbackVaryings','linkProgram','getProgramParameter','deleteProgram'])raw[k]=gl[k].bind(gl);
+		const make=q=>{
+			const p=raw.createProgram();
+			for(const [t,i] of [[gl.VERTEX_SHADER,q[0]],[gl.FRAGMENT_SHADER,q[1]]]){const s=raw.createShader(t);raw.shaderSource(s,src[i]);raw.compileShader(s);raw.attachShader(p,s)}
+			for(const [i,n] of q[2])raw.bindAttribLocation(p,i,n);
+			if(q[3])raw.transformFeedbackVaryings(p,q[3][0],q[3][1]);
+			raw.linkProgram(p);
+			const e={p,v:src[q[0]],f:src[q[1]],a:JSON.stringify([q[2],q[3]])},k=e.v.length+':'+e.f.length;
+			if(!ready.has(k))ready.set(k,[]);
+			ready.get(k).push(e);return e
+		};
+		// the game's own calls: a program that is already prepared stands in for the one it links
+		const text=new WeakMap(),kind=new WeakMap(),parts=new WeakMap(),real=new WeakMap();
+		const part=p=>{let q=parts.get(p);if(!q){q={a:[],tf:null,v:'',f:'',s:[]};parts.set(p,q)}return q};
+		gl.createShader=t=>{const s=raw.createShader(t);if(s)kind.set(s,t);return s};
+		gl.shaderSource=(s,t)=>{text.set(s,t);raw.shaderSource(s,t)};
+		gl.attachShader=(p,s)=>{part(p).s.push(s);raw.attachShader(p,s)};
+		gl.bindAttribLocation=(p,i,n)=>{part(p).a.push([i,n]);raw.bindAttribLocation(p,i,n)};
+		gl.transformFeedbackVaryings=(p,n,m)=>{part(p).tf=[[...n],m];raw.transformFeedbackVaryings(p,n,m)};
+		gl.linkProgram=p=>{
+			const q=part(p);for(const s of q.s)q[kind.get(s)===gl.VERTEX_SHADER?'v':'f']=text.get(s)||'';
+			const l=ready.get(q.v.length+':'+q.f.length)||[],a=JSON.stringify([q.a,q.tf]),i=l.findIndex(e=>e.a===a&&e.f===q.f&&e.v===q.v);
+			parts.delete(p);
+			if(i>=0&&raw.getProgramParameter(l[i].p,gl.LINK_STATUS)){real.set(p,l[i].p);l.splice(i,1);W.used++;return}
+			W.missed++;raw.linkProgram(p)
+		};
+		gl.deleteProgram=p=>{if(p&&real.has(p)){raw.deleteProgram(real.get(p));real.delete(p)}raw.deleteProgram(p)};
+		for(const k of ['getProgramParameter','getProgramInfoLog','getUniformLocation','getUniformBlockIndex','getUniformIndices','getActiveUniform','getActiveUniforms','getActiveUniformBlockParameter','getActiveUniformBlockName','getActiveAttrib','getAttribLocation','getFragDataLocation','getTransformFeedbackVarying','getUniform','uniformBlockBinding','useProgram','validateProgram']){
+			const o=gl[k].bind(gl);gl[k]=(p,...a)=>o(p&&real.get(p)||p,...a)
+		}
+		const menu=D.prog.slice(0,D.menu),rest=D.prog.slice(D.menu),L=[];
+		box.style.cssText='position:absolute;left:0;right:0;bottom:calc(10% + 28px);text-align:center;color:#e8e4d6;font:15px "Noto Sans",Arial,sans-serif;padding:0 16px';
+		bar.style.cssText='position:absolute;left:25%;width:50%;bottom:10%;z-index:1';bar.max=menu.length;
+		const t0=performance.now(),host=document.getElementById('status');
+		const show=n=>{
+			if(performance.now()-t0<500||!host)return;
+			if(!box.parentNode)host.append(box,bar);
+			box.textContent='Preparing the graphics: '+n+' of '+menu.length+'. Only the first start takes this long.';bar.value=n
+		};
+		const done=e=>e.ok||(e.ok=raw.getProgramParameter(e.p,ext.COMPLETION_STATUS_KHR));
+		if(ext){
+			for(const q of menu){L.push(make(q));if(L.length%8==0){show(0);await wait(0)}}
+			for(let n=0;(n=L.filter(done).length)<menu.length&&performance.now()-t0<120000;){show(n);await wait(50)}
+		}else for(const [i,q] of menu.entries()){raw.getProgramParameter(make(q).p,gl.LINK_STATUS);show(i+1);await wait(1)}
+		W.time=Math.round(performance.now()-t0);
+		// what the workshop and battles need gets ready while the menu is open
+		if(ext)(async()=>{
+			await wait(4000);
+			for(let i=0;i<rest.length;i+=4){const g=rest.slice(i,i+4).map(make);while(!g.every(done))await wait(40)}
+			W.all=Math.round(performance.now()-t0)
+		})().catch(()=>{})
+	}catch(e){console.warn('graphics not prepared:',e)}
+	finally{box.remove();bar.remove()}
+})();
+</script><script>(()=>{const V='bc2781c0a6f1',SIZES={"index.wasm.bin":9538443,"index.pck":3857844},f=window.fetch,STALL=20000;
+const BAD="The game could not be downloaded completely.\nCheck your internet connection, then try again.";
+let note;const say=t=>{const h=document.getElementById('status');if(!h)return;
+	if(!note){note=document.createElement('div');note.style.cssText='position:absolute;left:0;right:0;bottom:calc(10% - 34px);text-align:center;color:#e8b04a;font:15px Arial,sans-serif;padding:0 16px'}
+	note.textContent=t;h.append(note)};
+const get=(u,o)=>new Response(new ReadableStream({async start(c){
+	let sent=0;const want=SIZES[u];
+	for(let turn=0;turn<5;turn++){
+		if(turn){say('The connection was interrupted. Trying again ('+turn+' of 4)...');await new Promise(r=>setTimeout(r,600*turn))}
+		const stop=new AbortController();let clock;const wind=()=>{clearTimeout(clock);clock=setTimeout(()=>stop.abort(),STALL)};
+		try{
+			wind();const r=await f(u,Object.assign({},o,{cache:turn?'reload':'no-cache',signal:stop.signal}));if(!r.ok)throw Error(r.status);
+			const d=r.body.getReader();let at=0;
+			for(;;){wind();const {done,value}=await d.read();if(done)break;
+				const skip=Math.max(0,sent-at);at+=value.length;
+				if(skip<value.length){const b=value.subarray(skip);sent+=b.length;c.enqueue(b)}}
+			if(want&&at!==want)throw Error('size '+at);
+			clearTimeout(clock);say('');c.close();return
+		}catch(e){clearTimeout(clock);console.warn('download',u,'try',turn+1,String(e),'after',Math.round(performance.now()),'ms, had',sent)}
+	}
+	say('');AWFAIL(BAD);c.error(Error(BAD))}}),{headers:{'Content-Type':u.endsWith('.bin')?'application/wasm':'application/octet-stream'}});
+window.fetch=async(u,o)=>{const p=String(u&&u.url||u).split('?')[0];
+	if(p.endsWith('index.wasm')){
+		if(!window.DecompressionStream){const t='This browser is too old for the game.\nUpdate it, or use a recent Chrome, Edge, Brave or Firefox.';AWFAIL(t);throw Error(t)}
+		return new Response(get('index.wasm.bin',o).body.pipeThrough(new DecompressionStream('gzip')),{headers:{'Content-Type':'application/wasm'}})}
+	if(p.endsWith('index.pck')){const r=get('index.pck',o);await window.AWWARM;return r}
+	return f(u,o)};
+window.AWAGAIN=box=>{const b=document.createElement('button');b.textContent='Try again';b.style.cssText='display:block;margin:14px auto 4px;padding:10px 26px;font:bold 16px Arial,sans-serif;background:#e0a030;color:#1a1c16;border:0;border-radius:6px;cursor:pointer';b.onclick=()=>location.reload();box.append(b)};
+// Godot stays silent when its file never arrives, so the page says it
+window.AWFAIL=t=>{window.AWBAD=t;const s=document.getElementById('status'),q=document.getElementById('status-notice');if(!s||!q)return;
+	s.style.visibility='visible';document.getElementById('status-progress').style.display='none';q.style.display='block';q.innerText=t;AWAGAIN(q)};
+// the engine's own script did not arrive: fetch the page again, twice at most, then say so
+window.AWENGINE=()=>{const n=+(sessionStorage.awe||0);if(n<2){sessionStorage.awe=n+1;setTimeout(()=>location.reload(),800);return}
+	sessionStorage.removeItem('awe');AWFAIL(BAD)};
+if(/^http/.test(location.protocol))f(location.pathname,{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/const V='([0-9a-f]+)'/.exec(t);if(m&&m[1]!==V&&sessionStorage.awv!==m[1]){sessionStorage.awv=m[1];location.reload()}}).catch(()=>{})})()
+</script><link rel=icon type="image/png" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADn0lEQVR42u3du40VQRBA0YoDC4vPLh+RADYGGWDgEwASEeBgkwAiCbIgC8KgpHXXmu6urpl3pOvv6u1RV7+ZnZ749/uN9GjhIxAcgkNwCA7BITgEh+AQHIJDgkNwCA7BITgEh+AQHIJDcEhwCA7BITgEh+AQHIJDcAgOCQ7BITgEh+AQHIJDcAgOwSE4JDgEh+AQHIJDcAiOw/39+frXt/sOwdHud/rx5e7J02cdyt8Ejl59eP+iCY53b5/D0WumNJFh8QgzxeJxGhx9ZorFI8wUi8c5cHSbKTe+eISZYvE4AY6eM+WWF48wUyweJ8DRdqacupGbAGGmwNEdR/OZAoeZAkc/HGYKHGYKHGYKHGYKHGYKHGYKHN1wnHqmXP5uS5gp7rY0xXH2mXLtxSPMFItHRxzX+J5y4cUjzBSLRzscV7r2ddXFI8wUi0c7HBe79nXJxSPMFIvHfBx5XdbF6S19/vgSDi25YwLH9cvRDIe27XLgsPmAw+YDDpsPOFSx+YDD5gMOmw84bD7gUMXmAw6bDzhsPuDQxM0HHDYfcNh8wKGJmw84bD7gsPnwjjd5AaDgEByCQ3AIDsEhOCQ41A7Hn++v8gSLvFWYuap9+EZrlh9jfphXwJE3fr5+ussr/P6002+a5Ae7+lnqWMrCX3F1S4mE874cOlWEIxXbVezakTR6buVRGbYXezcic30EGXwsx+G1KU3KP0QvHL6YdPsK0wVHXpPx9+jWlAtlsWWgDD5VMfKpnfHnHvgCOGW4jOI49j/ocKzGsfm5lZF9KBwFOMYXj9iy24CjAMf4ziO2XCaHowbH4GX12HJtA44aHIOTJbZ8WHDU4Bj8ubHlnSlwlOEYuZq+50FqOMpw7HldORxwwAEHHHBMxDFyvw2OMhwj18F8lfVVdg2Ow//6BUcNjp3HPh3+peE4xecc9ffr4SjDMXjXfvSW/bHJAkcBjvFzjGPLf4/CUYBj/D9JY8tb6eEowDH+jEJsefgxV7yHZ8aPNf6s+rl+7oHZPeUByfDQikdX1uLwuNslH3qb9sSbo9C9qYmPG3qB6OQjGPKXM192TZPpr5aNFWf62J/W70BXnO+z6tin/CplCalZMBYd67P2wLi0jMhqFkvPjIuacybzUq5ZM2uC5IdZc9pk9SG1KT33TTrQ6oMlnWAsOASH4BAcgkNwCA7BITgkOASH4BAcgkNwCA7BITgEhwSH4BAcgkNwCA7BITgEh26g/wgS+yqA5GFSAAAAAElFTkSuQmCC">
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 		<title>Armor Works 3D preview 10</title>
@@ -108,7 +211,7 @@ body {
 			<div id="status-notice"></div>
 		</div>
 
-		<script src="index.js?v=c430d0e8fbfd"></script>
+		<script src="index.js?v=c430d0e8fbfd"></script><script>if(typeof Engine==='undefined')AWENGINE();else sessionStorage.removeItem('awe')</script>
 		<script>
 const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3857844,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
@@ -157,6 +260,8 @@ const engine = new Engine(GODOT_CONFIG);
 		} else {
 			setStatusNotice('An unknown error occurred.');
 		}
+		if(window.AWBAD)setStatusNotice(window.AWBAD);
+		AWAGAIN(statusNotice);
 		setStatusMode('notice');
 		initializing = false;
 	}
